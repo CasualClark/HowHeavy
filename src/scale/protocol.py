@@ -1,0 +1,59 @@
+"""HID Point-of-Sale scale reports.
+
+Ported from usbscale by Eric Jiang (GPL-3.0-or-later):
+https://github.com/erjiang/usbscale
+"""
+from dataclasses import dataclass
+from decimal import Decimal
+
+REPORT_SIZE = 6
+TARE_ENDPOINT = 0x02
+TARE_REPORT = bytes([0x02, 0x02])
+TARE_TIMEOUT_MS = 2000
+
+# Status byte values (HID Point of Sale Usage Tables 1.02).
+FAULT = 1
+ZERO = 2
+MOTION = 3
+STABLE = 4
+UNDER_ZERO = 5
+OVER_WEIGHT = 6
+CALIBRATE = 7
+REZERO = 8
+
+# Unit byte values index this table, as in usbscale's UNITS array.
+UNIT_LABELS = (
+    "units", "mg", "g", "kg", "ct", "taels", "gr",
+    "dwt", "tonnes", "tons", "ozt", "oz", "lb",
+)
+
+
+@dataclass(frozen=True)
+class Reading:
+    status: int
+    value: Decimal
+    unit_code: int
+    exponent: int
+
+
+def unit_label(unit_code):
+    if 0 <= unit_code < len(UNIT_LABELS):
+        return UNIT_LABELS[unit_code]
+    return UNIT_LABELS[0]
+
+
+def parse_report(data):
+    """Decode a 6-byte weight report, or return None if it isn't one."""
+    if len(data) < REPORT_SIZE or data[0] not in (0x03, 0x04):
+        return None
+    status = data[1]
+    unit_code = data[2]
+    exponent = data[3] - 256 if data[3] > 127 else data[3]
+    raw = data[4] | (data[5] << 8)
+    value = Decimal(raw) * Decimal(10) ** exponent
+    return Reading(status, value, unit_code, exponent)
+
+
+def encode_report(status, raw, unit_code=11, exponent=-1, report_id=0x03):
+    """Build a weight report; the inverse of parse_report (used by fakes and tests)."""
+    return bytes([report_id, status, unit_code, exponent & 0xFF, raw & 0xFF, (raw >> 8) & 0xFF])
