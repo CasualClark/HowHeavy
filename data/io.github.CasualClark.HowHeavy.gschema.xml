@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="how-heavy">
+  <schema id="io.github.CasualClark.HowHeavy" path="/io/github/CasualClark/HowHeavy/">
+    <key name="display-unit" type="s">
+      <choices>
+        <choice value="lb-oz"/>
+        <choice value="oz"/>
+        <choice value="lb"/>
+        <choice value="kg"/>
+        <choice value="g"/>
+      </choices>
+      <default>'lb-oz'</default>
+      <summary>Unit used to show weights</summary>
+    </key>
+    <key name="billable-rounding" type="s">
+      <choices>
+        <choice value="off"/>
+        <choice value="ounce"/>
+        <choice value="pound"/>
+        <choice value="100g"/>
+        <choice value="kilogram"/>
+      </choices>
+      <default>'ounce'</default>
+      <summary>Increment the billable weight is rounded up to</summary>
+    </key>
+    <key name="history-visible" type="b">
+      <default>true</default>
+      <summary>Whether the history panel is shown</summary>
+    </key>
+    <key name="history-position" type="s">
+      <choices>
+        <choice value="start"/>
+        <choice value="end"/>
+      </choices>
+      <default>'start'</default>
+      <summary>Side of the window the history panel is on</summary>
+    </key>
+    <key name="window-width" type="i">
+      <default>720</default>
+      <summary>Window width</summary>
+    </key>
+    <key name="window-height" type="i">
+      <default>480</default>
+      <summary>Window height</summary>
+    </key>
+    <key name="window-maximized" type="b">
+      <default>false</default>
+      <summary>Whether the window is maximized</summary>
+    </key>
+  </schema>
+</schemalist>
