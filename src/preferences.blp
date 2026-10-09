@@ -1,0 +1,41 @@
+using Gtk 4.0;
+using Adw 1;
+
+translation-domain "how-heavy";
+
+template $HowHeavyPreferences: Adw.PreferencesDialog {
+  Adw.PreferencesPage {
+    Adw.PreferencesGroup {
+      title: _("Billable Weight");
+
+      Adw.ComboRow rounding_row {
+        title: _("Round Up To");
+
+        model: StringList {
+          strings [
+            _("Off"),
+            _("Next ounce"),
+            _("Next pound"),
+            _("Next 100 g"),
+            _("Next kilogram"),
+          ]
+        };
+      }
+    }
+
+    Adw.PreferencesGroup {
+      title: _("Appearance");
+
+      Adw.ComboRow position_row {
+        title: _("History Panel Position");
+
+        model: StringList {
+          strings [
+            _("Left"),
+            _("Right"),
+          ]
+        };
+      }
+    }
+  }
+}

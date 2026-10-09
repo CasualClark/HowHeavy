@@ -1,9 +1,11 @@
 import os
+from gettext import gettext as _
 
-from gi.repository import Adw, Gio, GLib
+from gi.repository import Adw, Gio, GLib, Gtk
 
 from .history.store import HistoryStore
 from .history_panel import HistoryPanel
+from .preferences import HowHeavyPreferences
 from .scale import fake
 from .scale.backend import UsbBackend
 from .scale.monitor import ScaleMonitor
@@ -22,6 +24,9 @@ class HowHeavyApplication(Adw.Application):
         self.monitor = None
         self.store = None
         self._add_action("quit", lambda *_args: self.quit(), ["<Control>q"])
+        self._add_action("preferences", self._on_preferences, ["<Control>comma"])
+        self._add_action("shortcuts", self._on_shortcuts, ["<Control>question"])
+        self._add_action("about", self._on_about)
         self.set_accels_for_action("win.tare", ["<Control>t"])
         self.set_accels_for_action("win.toggle-history", ["F9"])
         self.set_accels_for_action("win.export-history", ["<Control>e"])
@@ -57,3 +62,25 @@ class HowHeavyApplication(Adw.Application):
         if self.monitor is not None:
             self.monitor.stop()
         Adw.Application.do_shutdown(self)
+
+    def _on_preferences(self, *_args):
+        HowHeavyPreferences(self.settings).present(self.props.active_window)
+
+    def _on_shortcuts(self, *_args):
+        builder = Gtk.Builder.new_from_resource(f"{RESOURCE_PATH}/shortcuts.ui")
+        builder.get_object("shortcuts_dialog").present(self.props.active_window)
+
+    def _on_about(self, *_args):
+        about = Adw.AboutDialog(
+            application_name=_("How Heavy"),
+            application_icon=APP_ID,
+            developer_name="Oakley Clark",
+            version=self.version,
+            website="https://github.com/CasualClark/HowHeavy",
+            issue_url="https://github.com/CasualClark/HowHeavy/issues",
+            license_type=Gtk.License.GPL_3_0,
+            copyright="© 2026 Oakley Clark",
+            developers=["Oakley Clark https://github.com/CasualClark"],
+        )
+        about.add_credit_section(_("Based on usbscale by"), ["Eric Jiang https://github.com/erjiang/usbscale"])
+        about.present(self.props.active_window)

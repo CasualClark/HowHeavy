@@ -3,6 +3,8 @@
   <gresource prefix="/io/github/CasualClark/HowHeavy">
     <file preprocess="xml-stripblanks">window.ui</file>
     <file preprocess="xml-stripblanks">history_row.ui</file>
+    <file preprocess="xml-stripblanks">preferences.ui</file>
+    <file preprocess="xml-stripblanks">shortcuts.ui</file>
     <file>style.css</file>
   </gresource>
 </gresources>

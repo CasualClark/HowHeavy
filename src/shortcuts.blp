@@ -1,0 +1,58 @@
+using Gtk 4.0;
+using Adw 1;
+
+translation-domain "how-heavy";
+
+Adw.ShortcutsDialog shortcuts_dialog {
+  Adw.ShortcutsSection {
+    title: _("Weighing");
+
+    Adw.ShortcutsItem {
+      title: _("Copy weight");
+      accelerator: "<Control>c";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Tare");
+      accelerator: "<Control>t";
+    }
+  }
+
+  Adw.ShortcutsSection {
+    title: _("History");
+
+    Adw.ShortcutsItem {
+      title: _("Show or hide history");
+      accelerator: "F9";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Export as CSV");
+      accelerator: "<Control>e";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Delete focused row");
+      accelerator: "Delete";
+    }
+  }
+
+  Adw.ShortcutsSection {
+    title: _("General");
+
+    Adw.ShortcutsItem {
+      title: _("Preferences");
+      accelerator: "<Control>comma";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Keyboard shortcuts");
+      accelerator: "<Control>question";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Quit");
+      accelerator: "<Control>q";
+    }
+  }
+}
