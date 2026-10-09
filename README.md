@@ -1,0 +1,74 @@
+# How Heavy
+
+Read the weight from a USB postal scale in a clean GNOME app. How Heavy shows
+the live weight, the billable weight rounded up the way carriers charge, copies
+either with one click, and keeps a history of everything you weigh, with notes
+and CSV export.
+
+How Heavy is based on [usbscale](https://github.com/erjiang/usbscale) by Eric
+Jiang.
+
+## Supported scales
+
+Any scale listed in [`third_party/usbscale/scales.h`](third_party/usbscale/scales.h),
+including Dymo M5/M10/M25/S180, Stamps.com 510 and stainless 5 lb/35 lb, USPS
+PS311 and DS25, Mettler Toledo, Fairbanks SCB-R9000, and Pitney Bowes 397-B.
+To add a scale, send its USB IDs upstream to usbscale.
+
+## Setting up your scale (once)
+
+Linux only lets apps use a USB scale if a udev rule allows it. A Flatpak app
+can't install that rule, so How Heavy shows a **Copy Setup Command** button
+when it finds a scale it can't open. Paste the command into a terminal. For a
+Stamps.com Model 510, it looks like this:
+
+```bash
+echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="1446", ATTR{idProduct}=="6a73", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-how-heavy.rules && sudo udevadm control --reload && sudo udevadm trigger
+```
+
+To allow every supported scale, install
+[`data/70-how-heavy.rules`](data/70-how-heavy.rules) as
+`/etc/udev/rules.d/70-how-heavy.rules` instead. `TAG+="uaccess"` gives access
+only to whoever is logged in at the machine. The file name must sort before
+systemd's `73-seat-late.rules`.
+
+## Permissions
+
+How Heavy asks only for display access and USB access. It requests no network,
+file, or host access. CSV export goes through the system's save dialog.
+USB access uses `--device=usb` limited to the supported scales' IDs.
+
+## Building
+
+```bash
+flatpak-builder --user --install --force-clean --install-deps-from=flathub build-dir io.github.CasualClark.HowHeavy.json
+flatpak run io.github.CasualClark.HowHeavy
+```
+
+The build runs the test suite. To try the app without a scale, set
+`HOW_HEAVY_FAKE_SCALE` to `packages`, `no-permission`, `two-scales`, or
+`faults`:
+
+```bash
+flatpak run --env=HOW_HEAVY_FAKE_SCALE=packages io.github.CasualClark.HowHeavy
+```
+
+Fake runs keep their history in `history-fake.json`, separate from real
+weighings.
+
+## Development
+
+```bash
+python3 -m venv --system-site-packages .venv
+.venv/bin/pip install pytest==9.1.1 pyusb==1.3.1
+.venv/bin/python -m pytest
+.venv/bin/python tools/read_scale.py 5   # print raw reports from a real scale
+```
+
+After updating `third_party/usbscale/scales.h`, run
+`python3 tools/gen_devices.py` and follow
+[`third_party/usbscale/README.md`](third_party/usbscale/README.md).
+
+## License
+
+GPL-3.0-or-later. See [COPYING](COPYING).

@@ -40,6 +40,20 @@
     <control>keyboard</control>
     <control>touch</control>
   </supports>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/CasualClark/HowHeavy/main/data/screenshots/main.png</image>
+      <caption>Live weight, billable weight, and history with notes</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/CasualClark/HowHeavy/main/data/screenshots/permission.png</image>
+      <caption>One-time setup for scale access</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/CasualClark/HowHeavy/main/data/screenshots/history-right.png</image>
+      <caption>Metric units with the history panel on the right</caption>
+    </screenshot>
+  </screenshots>
 
   <branding>
     <color type="primary" scheme_preference="light">#f6d32d</color>
