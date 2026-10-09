@@ -62,6 +62,11 @@ def _quantize(value, decimals):
     return value.quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_UP)
 
 
+def _ceil(value, decimals):
+    # Quantize away conversion noise first so exact conversions aren't bumped up.
+    return value.quantize(Decimal("1e-9")).quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_CEILING)
+
+
 def _number(value, decimals, trim=False):
     text = f"{_quantize(value, decimals):.{decimals}f}"
     if trim and "." in text:
@@ -108,7 +113,7 @@ def format_billable(value, unit_code, display_unit, rounding):
     if amount == 0:
         return DASH
     base = _DISPLAY_BASE[display_unit]
-    converted = convert(amount, inc_code, base)
+    converted = _ceil(convert(amount, inc_code, base), _DEFAULT_DECIMALS[base])
     if display_unit == "lb-oz":
         return _lb_oz(converted, _DEFAULT_DECIMALS[OZ], trim=True)
     return f"{_number(converted, _DEFAULT_DECIMALS[base], trim=True)} {_SYMBOL[base]}"
@@ -129,7 +134,8 @@ def numeric_billable(value, unit_code, display_unit, rounding):
         return ""
     amount, inc_code = result
     base = _DISPLAY_BASE[display_unit]
-    return _number(convert(amount, inc_code, base), _DEFAULT_DECIMALS[base], trim=True)
+    decimals = _DEFAULT_DECIMALS[base]
+    return _number(_ceil(convert(amount, inc_code, base), decimals), decimals, trim=True)
 
 
 def copy_weight_text(value, unit_code, display_unit):

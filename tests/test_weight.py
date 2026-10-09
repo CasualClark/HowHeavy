@@ -96,6 +96,13 @@ def test_conversion_noise_does_not_round_up_an_exact_value():
     (D("35.4"), OZ, "kg", "100g", "1.1 kg"),
     (D("35.4"), OZ, "kg", "kilogram", "2 kg"),
     (D("0.0"), OZ, "lb-oz", "ounce", DASH),
+    # Shown in another unit family, billable rounds up, never below the increment.
+    (D("3.52"), OZ, "oz", "100g", "3.6 oz"),
+    (D("3.52"), OZ, "lb-oz", "100g", "3.6 oz"),
+    (D("20"), G, "g", "ounce", "29 g"),
+    (D("20"), G, "kg", "ounce", "0.029 kg"),
+    (D("9.8"), OZ, "kg", "ounce", "0.284 kg"),
+    (D("1.5"), LB, "lb", "kilogram", "2.21 lb"),
 ])
 def test_format_billable(value, unit, display, rounding, expected):
     assert format_billable(value, unit, display, rounding) == expected
@@ -117,3 +124,9 @@ def test_numeric_values_for_csv():
     assert numeric_billable(D("35.4"), OZ, "lb-oz", "ounce") == "36"
     assert numeric_billable(D("35.4"), OZ, "lb", "pound") == "3"
     assert numeric_billable(D("35.4"), OZ, "lb", "off") == ""
+
+
+def test_numeric_billable_rounds_up_across_unit_families():
+    assert numeric_billable(D("3.52"), OZ, "oz", "100g") == "3.6"
+    assert numeric_billable(D("20"), G, "g", "ounce") == "29"
+    assert numeric_billable(D("1.5"), LB, "lb", "kilogram") == "2.21"
