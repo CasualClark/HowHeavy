@@ -5,16 +5,313 @@ translation-domain "how-heavy";
 
 template $HowHeavyWindow: Adw.ApplicationWindow {
   title: _("How Heavy");
-  default-width: 720;
-  default-height: 480;
+  width-request: 360;
+  height-request: 400;
 
-  content: Adw.ToolbarView {
-    [top]
-    Adw.HeaderBar {}
+  Adw.Breakpoint {
+    condition ("max-width: 600sp")
 
-    content: Adw.StatusPage {
-      icon-name: "io.github.CasualClark.HowHeavy-symbolic";
-      title: _("How Heavy");
+    setters {
+      split_view.collapsed: true;
+    }
+  }
+
+  content: Adw.ToastOverlay toast_overlay {
+    child: Adw.OverlaySplitView split_view {
+      min-sidebar-width: 240;
+
+      sidebar: Adw.ToolbarView {
+        [top]
+        Adw.HeaderBar {
+          title-widget: Adw.WindowTitle {
+            title: _("History");
+          };
+
+          [end]
+          MenuButton {
+            icon-name: "view-more-symbolic";
+            menu-model: history_menu;
+            tooltip-text: _("History Menu");
+          }
+        }
+
+        content: Stack history_stack {
+          StackPage {
+            name: "empty";
+
+            child: Adw.StatusPage {
+              icon-name: "document-open-recent-symbolic";
+              title: _("No Weighings Yet");
+              description: _("Items appear here when the scale settles");
+
+              styles [
+                "compact",
+              ]
+            };
+          }
+
+          StackPage {
+            name: "list";
+
+            child: ScrolledWindow {
+              hscrollbar-policy: never;
+
+              child: ListBox history_list {
+                selection-mode: none;
+
+                styles [
+                  "navigation-sidebar",
+                ]
+              };
+            };
+          }
+        };
+      };
+
+      content: Adw.ToolbarView {
+        [top]
+        Adw.HeaderBar {
+          [start]
+          ToggleButton history_toggle_start {
+            icon-name: "sidebar-show-symbolic";
+            tooltip-text: _("Toggle History");
+          }
+
+          [start]
+          DropDown scale_picker {
+            visible: false;
+            tooltip-text: _("Choose Scale");
+          }
+
+          title-widget: Adw.WindowTitle window_title {
+            title: _("How Heavy");
+          };
+
+          [end]
+          ToggleButton history_toggle_end {
+            visible: false;
+            icon-name: "sidebar-show-right-symbolic";
+            tooltip-text: _("Toggle History");
+          }
+
+          [end]
+          MenuButton {
+            primary: true;
+            icon-name: "open-menu-symbolic";
+            menu-model: primary_menu;
+            tooltip-text: _("Main Menu");
+          }
+
+          [end]
+          Button {
+            label: _("_Tare");
+            use-underline: true;
+            action-name: "win.tare";
+            tooltip-text: _("Zero the Scale");
+          }
+        }
+
+        [top]
+        Adw.Banner banner {}
+
+        content: Stack page_stack {
+          transition-type: crossfade;
+
+          StackPage {
+            name: "searching";
+
+            child: Adw.StatusPage {
+              icon-name: "io.github.CasualClark.HowHeavy-symbolic";
+              title: _("Connect a USB Scale");
+              description: _("Plug in a supported postal scale to start weighing");
+
+              child: Button {
+                halign: center;
+                label: _("_Supported Scales");
+                use-underline: true;
+                action-name: "win.supported-scales";
+
+                styles [
+                  "pill",
+                ]
+              };
+            };
+          }
+
+          StackPage {
+            name: "permission";
+
+            child: Adw.StatusPage {
+              icon-name: "dialog-password-symbolic";
+              title: _("Permission Needed");
+              description: _("This scale was found, but your system isn’t allowing apps to use it. Run this command once, then the app will connect automatically. If it doesn’t, unplug the scale and plug it back in.");
+
+              child: Button {
+                halign: center;
+                label: _("_Copy Setup Command");
+                use-underline: true;
+                action-name: "win.copy-setup-command";
+
+                styles [
+                  "pill",
+                  "suggested-action",
+                ]
+              };
+            };
+          }
+
+          StackPage {
+            name: "error";
+
+            child: Adw.StatusPage error_page {
+              icon-name: "dialog-error-symbolic";
+              title: _("Couldn’t Read Scale");
+            };
+          }
+
+          StackPage {
+            name: "reading";
+
+            child: Adw.Clamp {
+              maximum-size: 480;
+              valign: center;
+
+              child: Box {
+                orientation: vertical;
+                spacing: 18;
+                margin-top: 24;
+                margin-bottom: 24;
+                margin-start: 12;
+                margin-end: 12;
+
+                Box {
+                  halign: center;
+                  spacing: 6;
+
+                  Label weight_label {
+                    styles [
+                      "weight-display",
+                      "numeric",
+                    ]
+                  }
+
+                  Button {
+                    valign: center;
+                    icon-name: "edit-copy-symbolic";
+                    action-name: "win.copy-weight";
+                    tooltip-text: _("Copy Weight");
+
+                    styles [
+                      "flat",
+                      "circular",
+                    ]
+                  }
+                }
+
+                Label status_label {
+                  styles [
+                    "heading",
+                  ]
+                }
+
+                ListBox billable_list {
+                  selection-mode: none;
+
+                  styles [
+                    "boxed-list",
+                  ]
+
+                  Adw.ActionRow {
+                    title: _("Billable");
+
+                    [suffix]
+                    Label billable_label {
+                      styles [
+                        "numeric",
+                        "title-4",
+                      ]
+                    }
+
+                    [suffix]
+                    Button {
+                      valign: center;
+                      icon-name: "edit-copy-symbolic";
+                      action-name: "win.copy-billable";
+                      tooltip-text: _("Copy Billable Weight");
+
+                      styles [
+                        "flat",
+                      ]
+                    }
+                  }
+                }
+
+                Adw.ToggleGroup unit_toggles {
+                  halign: center;
+
+                  Adw.Toggle {
+                    name: "lb-oz";
+                    label: _("lb + oz");
+                  }
+
+                  Adw.Toggle {
+                    name: "oz";
+                    label: "oz";
+                  }
+
+                  Adw.Toggle {
+                    name: "lb";
+                    label: "lb";
+                  }
+
+                  Adw.Toggle {
+                    name: "kg";
+                    label: "kg";
+                  }
+
+                  Adw.Toggle {
+                    name: "g";
+                    label: "g";
+                  }
+                }
+              };
+            };
+          }
+        };
+      };
     };
   };
+}
+
+menu primary_menu {
+  section {
+    item {
+      label: _("_Preferences");
+      action: "app.preferences";
+    }
+
+    item {
+      label: _("_Keyboard Shortcuts");
+      action: "app.shortcuts";
+    }
+
+    item {
+      label: _("_About How Heavy");
+      action: "app.about";
+    }
+  }
+}
+
+menu history_menu {
+  section {
+    item {
+      label: _("_Export as CSV…");
+      action: "win.export-history";
+    }
+
+    item {
+      label: _("_Clear History");
+      action: "win.clear-history";
+    }
+  }
 }
