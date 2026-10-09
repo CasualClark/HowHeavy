@@ -10,6 +10,7 @@
         "--socket=wayland",
         "--device=dri",
         "--device=usb",
+        "--require-version=1.16.0",
         "--usb=vnd:1446+dev:6a73",
         "--usb=vnd:7b7c+dev:0100",
         "--usb=vnd:2474+dev:0550",
