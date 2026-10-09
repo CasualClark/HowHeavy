@@ -122,10 +122,12 @@ class ScaleMonitor(GObject.Object):
         wanted = titled(infos)
         if [(item.info, item.title) for item in self._items()] == wanted:
             return
-        self.scales.splice(0, self.scales.get_n_items(), [ScaleItem(info, title) for info, title in wanted])
+        existing = {(item.info, item.title): item for item in self._items()}
+        self.scales.splice(0, self.scales.get_n_items(),
+                           [existing.get((info, title)) or ScaleItem(info, title) for info, title in wanted])
         if self.selected is not None:
             match = next((i for i in self._items() if i.info.key == self.selected.info.key), None)
-            if match is not None:
+            if match is not None and match is not self.selected:
                 self.selected = match  # same device, new item; reader keeps running
 
     def _select(self, item):
@@ -212,6 +214,8 @@ class ScaleMonitor(GObject.Object):
                     self._post(generation, self._on_reading, reading)
         except ScaleError as err:
             outcome = _failure(err)
+        except Exception as err:  # never leave a frozen reading on screen
+            outcome = ERROR, str(err) or type(err).__name__
         finally:
             handle.close()
         if outcome is not None:

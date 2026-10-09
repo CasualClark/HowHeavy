@@ -146,3 +146,20 @@ def test_open_of_a_missing_device_is_gone(monkeypatch):
 
 def test_default_endpoint_constant():
     assert backend_module.DEFAULT_IN_ENDPOINT == 0x81
+
+
+def test_pyusb_value_errors_are_io_errors():
+    # pyusb raises ValueError, not USBError, for an endpoint the device doesn't have
+    # (for example a scale with no OUT endpoint 0x02 for tare).
+    dev = FakeUsbDevice()
+    handle = UsbHandle(dev, usb_core, FakeUtil())
+
+    def no_endpoint(*_args, **_kwargs):
+        raise ValueError("Invalid endpoint address 0x2")
+
+    dev.write = no_endpoint
+    dev.read = no_endpoint
+    with pytest.raises(ScaleIOError):
+        handle.write_control(b"\x02\x02")
+    with pytest.raises(ScaleIOError):
+        handle.read(10)

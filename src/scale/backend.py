@@ -117,12 +117,16 @@ class UsbHandle:
             return None
         except self._core.USBError as err:
             raise self._error(err) from err
+        except ValueError as err:  # pyusb: no such endpoint
+            raise ScaleIOError(str(err)) from err
 
     def write_control(self, data):
         try:
             self._dev.write(TARE_ENDPOINT, data, timeout=TARE_TIMEOUT_MS)
         except self._core.USBError as err:
             raise self._error(err) from err
+        except ValueError as err:  # pyusb: no OUT endpoint for tare
+            raise ScaleIOError(str(err)) from err
 
     def close(self):
         try:

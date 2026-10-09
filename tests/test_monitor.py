@@ -168,3 +168,36 @@ def test_stop_closes_the_device_promptly(make_monitor, wait_until):
     monitor.stop()
     assert time.monotonic() - started < 1.0
     assert backend.handles[0].closed
+
+
+def test_unexpected_reader_error_is_reported_and_retried(make_monitor, wait_until):
+    monitor, backend = make_monitor(FakeDevice(INFO_A, steady(98)))
+    monitor.poll()
+    assert wait_until(lambda: monitor.reading is not None)
+
+    def broken(_data):
+        raise RuntimeError("unexpected")
+
+    backend.handles[0].write_control = broken
+    monitor.request_tare()
+    assert wait_until(lambda: monitor.state == ERROR)
+    assert monitor.reading is None
+    assert backend.handles[0].closed
+    monitor.poll()
+    assert wait_until(lambda: monitor.state == READING and monitor.reading is not None)
+    assert len(backend.handles) == 2
+
+
+def test_another_scale_arriving_keeps_the_selected_item(make_monitor, wait_until):
+    monitor, backend = make_monitor(FakeDevice(INFO_A, steady(98)))
+    monitor.poll()
+    assert wait_until(lambda: monitor.reading is not None)
+    selected = monitor.selected
+    notified = []
+    monitor.connect("notify::selected", lambda *_args: notified.append(monitor.selected))
+    backend.devices.append(FakeDevice(INFO_B, steady(354)))
+    monitor.poll()
+    assert monitor.scales.get_n_items() == 2
+    assert monitor.selected is selected
+    assert notified == []
+    assert len(backend.handles) == 1
