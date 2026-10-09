@@ -3,6 +3,7 @@ import os
 from gi.repository import Adw, Gio, GLib
 
 from .history.store import HistoryStore
+from .history_panel import HistoryPanel
 from .scale import fake
 from .scale.backend import UsbBackend
 from .scale.monitor import ScaleMonitor
@@ -49,6 +50,7 @@ class HowHeavyApplication(Adw.Application):
         if window is None:
             window = HowHeavyWindow(application=self, settings=self.settings,
                                     monitor=self.monitor, store=self.store)
+            window.history_panel = HistoryPanel(window)
         window.present()
 
     def do_shutdown(self):

@@ -1,6 +1,7 @@
 blueprints = custom_target('blueprints',
   input: files(
     'window.blp',
+    'history_row.blp',
   ),
   output: '.',
   command: [find_program('blueprint-compiler'), 'batch-compile', '@OUTPUT@', '@CURRENT_SOURCE_DIR@', '@INPUT@'],
@@ -32,6 +33,8 @@ configure_file(
 install_data(
   '__init__.py',
   'application.py',
+  'history_panel.py',
+  'history_row.py',
   'main.py',
   'presenter.py',
   'weight.py',

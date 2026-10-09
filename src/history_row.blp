@@ -1,0 +1,57 @@
+using Gtk 4.0;
+
+translation-domain "how-heavy";
+
+template $HowHeavyHistoryRow: ListBoxRow {
+  activatable: false;
+
+  child: Box {
+    spacing: 12;
+    margin-top: 6;
+    margin-bottom: 6;
+    margin-start: 6;
+    margin-end: 6;
+
+    Box {
+      orientation: vertical;
+      hexpand: true;
+      spacing: 2;
+
+      EditableLabel note_label {
+        xalign: 0;
+        tooltip-text: _("Click to Add a Note");
+      }
+
+      Label time_label {
+        xalign: 0;
+
+        styles [
+          "caption",
+          "dimmed",
+        ]
+      }
+    }
+
+    Label weight_label {
+      valign: center;
+
+      styles [
+        "numeric",
+      ]
+    }
+  };
+}
+
+menu row_menu {
+  section {
+    item {
+      label: _("_Copy Weight");
+      action: "row.copy-weight";
+    }
+
+    item {
+      label: _("_Delete");
+      action: "row.delete";
+    }
+  }
+}
