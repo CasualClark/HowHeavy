@@ -1,0 +1,6 @@
+data/io.github.CasualClark.HowHeavy.desktop.in
+data/io.github.CasualClark.HowHeavy.metainfo.xml.in
+data/io.github.CasualClark.HowHeavy.gschema.xml
+src/application.py
+src/presenter.py
+src/window.py

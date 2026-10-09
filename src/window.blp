@@ -1,0 +1,20 @@
+using Gtk 4.0;
+using Adw 1;
+
+translation-domain "how-heavy";
+
+template $HowHeavyWindow: Adw.ApplicationWindow {
+  title: _("How Heavy");
+  default-width: 720;
+  default-height: 480;
+
+  content: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: Adw.StatusPage {
+      icon-name: "io.github.CasualClark.HowHeavy-symbolic";
+      title: _("How Heavy");
+    };
+  };
+}

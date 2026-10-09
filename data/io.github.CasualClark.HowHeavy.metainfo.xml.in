@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.CasualClark.HowHeavy</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>How Heavy</name>
+  <summary>Weigh parcels with a USB postal scale</summary>
+  <description>
+    <p>
+      How Heavy shows the weight from a USB postal scale in large, easy-to-read
+      numbers, along with the billable weight rounded up the way carriers charge.
+    </p>
+    <ul>
+      <li>Live readout that shows when the weight is settling, stable, or zero</li>
+      <li>Billable weight rounded up to the next ounce, pound, 100 g, or kilogram</li>
+      <li>One-click copy for pasting into shipping sites</li>
+      <li>A history of each item weighed, with notes and CSV export</li>
+      <li>Works with supported Dymo, Stamps.com, USPS, Mettler Toledo, Fairbanks, and Pitney Bowes scales</li>
+    </ul>
+    <p>How Heavy is based on usbscale by Eric Jiang.</p>
+  </description>
+
+  <developer id="io.github.casualclark">
+    <name>Oakley Clark</name>
+  </developer>
+
+  <launchable type="desktop-id">io.github.CasualClark.HowHeavy.desktop</launchable>
+  <url type="homepage">https://github.com/CasualClark/HowHeavy</url>
+  <url type="bugtracker">https://github.com/CasualClark/HowHeavy/issues</url>
+  <url type="vcs-browser">https://github.com/CasualClark/HowHeavy</url>
+
+  <content_rating type="oars-1.1"/>
+
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#f6d32d</color>
+    <color type="primary" scheme_preference="dark">#865e3c</color>
+  </branding>
+
+  <releases>
+    <release version="0.1.0" date="2026-10-07">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

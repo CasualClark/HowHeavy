@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=How Heavy
+Comment=Weigh parcels with a USB postal scale
+Exec=how-heavy
+Icon=io.github.CasualClark.HowHeavy
+Terminal=false
+Type=Application
+Categories=Utility;
+Keywords=scale;weight;weigh;postage;shipping;parcel;usb;
+StartupNotify=true

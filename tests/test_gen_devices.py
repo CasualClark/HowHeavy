@@ -62,3 +62,16 @@ def test_devices_module_matches_scales_h():
 
     assert SCALES == _scales()
 
+
+
+def test_manifest_usb_filters_match_scales_h():
+    import json
+
+    manifest = json.loads((ROOT / "io.github.CasualClark.HowHeavy.json").read_text(encoding="utf-8"))
+    finish_args = manifest["finish-args"]
+    usb_filters = [arg for arg in finish_args if arg.startswith("--usb=")]
+    if "--device=all" in finish_args:  # sandbox test fell back; filters would be meaningless
+        assert usb_filters == []
+    else:
+        assert "--device=usb" in finish_args
+        assert usb_filters == gen.usb_finish_args(_scales())

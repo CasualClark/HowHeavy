@@ -1,0 +1,27 @@
+#!@PYTHON@
+
+import gettext
+import locale
+import os
+import signal
+import sys
+
+VERSION = "@VERSION@"
+pkgdatadir = "@pkgdatadir@"
+localedir = "@localedir@"
+
+sys.path.insert(1, pkgdatadir)
+signal.signal(signal.SIGINT, signal.SIG_DFL)
+locale.bindtextdomain("how-heavy", localedir)
+locale.textdomain("how-heavy")
+gettext.bindtextdomain("how-heavy", localedir)
+gettext.textdomain("how-heavy")
+
+if __name__ == "__main__":
+    from gi.repository import Gio
+
+    Gio.Resource.load(os.path.join(pkgdatadir, "how-heavy.gresource"))._register()
+
+    from how_heavy import main
+
+    sys.exit(main.main(VERSION))
