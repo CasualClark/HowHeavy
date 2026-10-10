@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Oakley Clark
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Unit conversion, display formatting, and billable round-up. Pure: no GTK."""
 from decimal import ROUND_CEILING, ROUND_HALF_UP, Decimal
 

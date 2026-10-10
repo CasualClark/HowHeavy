@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 Oakley Clark -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <rect x="10" y="86" width="108" height="30" rx="8" fill="#77767b"/>
   <rect x="10" y="82" width="108" height="28" rx="8" fill="#c0bfbc"/>

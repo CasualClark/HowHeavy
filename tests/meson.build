@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Oakley Clark
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 pytest = find_program('pytest', 'pytest-3', required: false)
 if pytest.found()
   test('pytest', pytest,

@@ -72,3 +72,8 @@ After updating `third_party/usbscale/scales.h`, run
 ## License
 
 GPL-3.0-or-later. See [COPYING](COPYING).
+
+The scale protocol and USB code in `src/scale/` are ported from
+[usbscale](https://github.com/erjiang/usbscale), © 2011–2023 Eric Jiang, which
+is also GPL-3.0-or-later. The list of supported scales comes from usbscale's
+`scales.h`. See [`third_party/usbscale/`](third_party/usbscale/README.md).

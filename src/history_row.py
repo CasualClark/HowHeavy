@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Oakley Clark
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 from datetime import datetime
 
 from gi.repository import Gdk, Gio, GLib, GObject, Gtk

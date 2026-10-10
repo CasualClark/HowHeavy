@@ -1,7 +1,12 @@
+# SPDX-FileCopyrightText: 2011-2023 Eric Jiang
+# SPDX-FileCopyrightText: 2026 Oakley Clark
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """USB access to HID POS scales.
 
-The open/read/tare sequence is ported from usbscale by Eric Jiang
-(GPL-3.0-or-later): https://github.com/erjiang/usbscale
+The open/read/tare sequence is ported to Python from usbscale by Eric Jiang
+(GPL-3.0-or-later), and modified for How Heavy in 2026:
+https://github.com/erjiang/usbscale
 """
 import errno
 from dataclasses import dataclass

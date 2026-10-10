@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 Oakley Clark -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
   <path fill="#222222" d="M4 1h8a1 1 0 0 1 1 1v6H3V2a1 1 0 0 1 1-1zM1 9h14v1H1zm1 2h12v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/>
 </svg>

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Oakley Clark
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 import pathlib
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone

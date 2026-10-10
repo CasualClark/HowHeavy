@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Oakley Clark
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Scripted scales for development, screenshots, and tests.
 
 Run the app with HOW_HEAVY_FAKE_SCALE=<scenario> to use one.

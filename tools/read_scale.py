@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Oakley Clark
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Print raw reports from the first supported scale using the app's own USB code.
 
 Usage: .venv/bin/python tools/read_scale.py [count]

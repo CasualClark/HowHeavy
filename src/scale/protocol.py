@@ -1,7 +1,11 @@
+# SPDX-FileCopyrightText: 2011-2023 Eric Jiang
+# SPDX-FileCopyrightText: 2026 Oakley Clark
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """HID Point-of-Sale scale reports.
 
-Ported from usbscale by Eric Jiang (GPL-3.0-or-later):
-https://github.com/erjiang/usbscale
+Ported to Python from usbscale by Eric Jiang (GPL-3.0-or-later), and modified
+for How Heavy in 2026: https://github.com/erjiang/usbscale
 """
 from dataclasses import dataclass
 from decimal import Decimal

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Oakley Clark
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Expose src/ as the importable package `how_heavy`, matching the installed layout."""
 import importlib.util
 import pathlib

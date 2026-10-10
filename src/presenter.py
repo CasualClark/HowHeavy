@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Oakley Clark
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Turns scale state into what the UI shows. Pure: no GTK."""
 from dataclasses import dataclass
 from gettext import gettext as _

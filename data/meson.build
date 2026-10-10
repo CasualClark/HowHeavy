@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Oakley Clark
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 desktop_file = i18n.merge_file(
   input: 'io.github.CasualClark.HowHeavy.desktop.in',
   output: 'io.github.CasualClark.HowHeavy.desktop',

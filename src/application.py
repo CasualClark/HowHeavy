@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Oakley Clark
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 import os
 from gettext import gettext as _
 
@@ -83,4 +86,5 @@ class HowHeavyApplication(Adw.Application):
             developers=["Oakley Clark https://github.com/CasualClark"],
         )
         about.add_credit_section(_("Based on usbscale by"), ["Eric Jiang https://github.com/erjiang/usbscale"])
+        about.add_legal_section("usbscale", "© 2011–2023 Eric Jiang", Gtk.License.GPL_3_0, None)
         about.present(self.props.active_window)

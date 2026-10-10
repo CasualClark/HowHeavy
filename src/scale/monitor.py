@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Oakley Clark
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Finds scales, owns the single reader thread, and exposes state to the UI."""
 import queue
 import threading

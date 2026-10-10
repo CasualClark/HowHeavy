@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Oakley Clark -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <schemalist gettext-domain="how-heavy">
   <schema id="io.github.CasualClark.HowHeavy" path="/io/github/CasualClark/HowHeavy/">
     <key name="display-unit" type="s">
