@@ -6,3 +6,8 @@ __pycache__/
 /repo/
 /_build/
 /spike/
+
+# Local tool state
+.claude/settings.local.json
+/.remember/
+/.superpowers/
