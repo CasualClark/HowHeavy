@@ -58,6 +58,29 @@ class FakeUsbDevice:
         self.calls.append(("write", endpoint, bytes(data), timeout))
 
 
+class FakeLibusb:
+    """pyusb's libusb backend as it behaves in the Flatpak sandbox, where libusb
+    gets no hotplug events: a context lists only the devices on `lib.bus` when
+    it was created. It logs its exit to `lib.log` when freed."""
+
+    def __init__(self, lib):
+        self.lib = lib
+        self.devices = list(lib.bus)
+
+    def __del__(self):
+        self.lib.log.append(("exit", id(self)))
+
+
+class FakeLibusbDevice:
+    """pyusb's libusb device object, which unrefs the device when freed."""
+
+    def __init__(self, log, context_id):
+        self.log, self.context_id = log, context_id
+
+    def __del__(self):
+        self.log.append(("unref", self.context_id))
+
+
 class FakeUtil:
     def __init__(self):
         self.calls = []
@@ -122,7 +145,7 @@ def test_enumerate_keeps_known_scales_once(monkeypatch):
         FakeUsbDevice(0x0922, 0x8003, 2, 7),
     ]
     usb_backend = UsbBackend()
-    usb_backend._libusb = object()
+    usb_backend._libusb = FakeLibusb(SimpleNamespace(bus=[], log=[]))
     monkeypatch.setattr(usb_backend._core, "find", lambda **kwargs: iter(devices))
     assert usb_backend.enumerate() == [
         ScaleInfo(0x1446, 0x6A73, 1, 4, "Stamps.com Model 510 5LB Scale"),
@@ -142,6 +165,39 @@ def test_open_of_a_missing_device_is_gone(monkeypatch):
     monkeypatch.setattr(usb_backend._core, "find", lambda **kwargs: None)
     with pytest.raises(ScaleGoneError):
         usb_backend.open(ScaleInfo(0x1446, 0x6A73, 1, 4, "x"))
+
+
+def test_enumerate_finds_a_scale_plugged_in_after_the_first_scan(monkeypatch):
+    lib = SimpleNamespace(bus=[], log=[])
+    usb_backend = UsbBackend()
+    usb_backend._libusb = FakeLibusb(lib)
+    monkeypatch.setattr(usb_backend._core, "find", lambda backend, **kwargs: iter(backend.devices))
+    assert usb_backend.enumerate() == []
+    lib.bus.append(FakeUsbDevice(bus=6, address=23))
+    assert usb_backend.enumerate() == [ScaleInfo(0x1446, 0x6A73, 6, 23, "Stamps.com Model 510 5LB Scale")]
+
+
+def test_an_open_scale_is_released_before_its_libusb_context(monkeypatch):
+    log = []
+    usb_backend = UsbBackend()
+    usb_backend._util = FakeUtil()
+    usb_backend._libusb = FakeLibusb(SimpleNamespace(bus=[], log=log))
+    first_context = id(usb_backend._libusb)
+
+    def find(backend, find_all=False, **kwargs):
+        if find_all:
+            return iter(backend.devices)
+        dev = FakeUsbDevice(bus=6, address=23)
+        # Like pyusb's _ResourceManager, which holds (and frees) the backend before the device.
+        dev._ctx = SimpleNamespace(backend=backend, dev=FakeLibusbDevice(log, id(backend)))
+        return dev
+
+    monkeypatch.setattr(usb_backend._core, "find", find)
+    handle = usb_backend.open(ScaleInfo(0x1446, 0x6A73, 6, 23, "x"))
+    usb_backend.enumerate()  # a later scan replaces the context the scale was opened with
+    handle.close()
+    del handle
+    assert log == [("unref", first_context), ("exit", first_context)]
 
 
 def test_default_endpoint_constant():

@@ -66,6 +66,10 @@ class UsbBackend:
     def enumerate(self):
         if self._libusb is None:
             raise ScaleIOError("libusb is not available")
+        # Scan with a fresh libusb context. Inside the Flatpak sandbox libusb gets
+        # no hotplug events, so a context's device list is fixed when it's created
+        # and never shows a scale plugged in, or re-enumerated at a new address, later.
+        self._libusb = type(self._libusb)(self._libusb.lib)
         found = []
         seen = set()
         for dev in self._core.find(find_all=True, backend=self._libusb):
@@ -78,9 +82,14 @@ class UsbBackend:
         return found
 
     def open(self, info):
-        dev = self._core.find(bus=info.bus, address=info.address, backend=self._libusb)
+        libusb = self._libusb
+        dev = self._core.find(bus=info.bus, address=info.address, backend=libusb)
         if dev is None:
             raise ScaleGoneError("scale was unplugged")
+        # pyusb frees a device's context before the device, and the next scan
+        # replaces self._libusb. Let pyusb's libusb device object hold the context
+        # too, so libusb releases the device before the context exits.
+        dev._ctx.dev.libusb_context = libusb
         return UsbHandle(dev, self._core, self._util)
 
 
