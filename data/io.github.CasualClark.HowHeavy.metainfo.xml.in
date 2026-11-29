@@ -63,6 +63,11 @@
   </branding>
 
   <releases>
+    <release version="0.1.1" date="2026-11-29">
+      <description>
+        <p>Tare now zeroes the Stamps.com Model 510, including with heavy items on it and when it reads under zero.</p>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-10-07">
       <description>
         <p>First release.</p>
