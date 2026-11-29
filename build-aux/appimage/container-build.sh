@@ -40,6 +40,7 @@ pacman -Syu --noconfirm --needed \
 	hicolor-icon-theme \
 	libadwaita \
 	libusb \
+	licenses \
 	meson \
 	python \
 	python-gobject \
@@ -52,6 +53,8 @@ meson setup "$BUILD" "$SRC" --prefix=/usr --buildtype=release
 meson compile -C "$BUILD"
 meson test -C "$BUILD" --print-errorlogs
 meson install -C "$BUILD"
+# quick-sharun bundles every installed Python package; drop the build-only ones.
+pacman -Rns --noconfirm blueprint-compiler meson python-pytest
 VERSION=$(sed -n "s/^  version: '\(.*\)',$/\1/p" "$SRC/meson.build")
 
 echo "Deploying to an AppDir..."
@@ -82,6 +85,9 @@ sed -i \
 	"$launcher"
 grep -q '^pkgdatadir = os.getenv' "$launcher"
 grep -q '^localedir = os.getenv' "$launcher"
+
+python3 "$SRC/build-aux/appimage/third_party_notices.py" ./AppDir \
+	"$OUTPATH/How_Heavy-$VERSION-anylinux-$ARCH-THIRD-PARTY.md"
 
 quick-sharun --make-appimage
 quick-sharun --test "$OUTPATH"/*.AppImage
