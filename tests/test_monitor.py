@@ -117,8 +117,18 @@ def test_tare_is_sent_between_reads(make_monitor, wait_until):
     assert wait_until(lambda: monitor.reading is not None)
     monitor.request_tare()
     assert wait_until(lambda: results == [True])
-    assert backend.handles[0].writes == [TARE_REPORT]
+    assert backend.handles[0].writes == [b"\x02\x01"]
     assert wait_until(lambda: monitor.reading.status == ZERO)
+
+
+def test_tare_sends_usbscales_report_to_other_scales(make_monitor, wait_until):
+    dymo = ScaleInfo(0x0922, 0x8003, 2, 5, "Dymo")
+    monitor, backend = make_monitor(FakeDevice(dymo, steady(98)))
+    monitor.poll()
+    assert wait_until(lambda: monitor.reading is not None)
+    monitor.request_tare()
+    assert wait_until(lambda: monitor.reading.status == ZERO)
+    assert backend.handles[0].writes == [TARE_REPORT]
 
 
 def test_unplug_during_tare_does_not_hang(make_monitor, wait_until):

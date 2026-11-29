@@ -12,8 +12,14 @@ from decimal import Decimal
 
 REPORT_SIZE = 6
 TARE_ENDPOINT = 0x02
-TARE_REPORT = bytes([0x02, 0x02])
+TARE_REPORT = bytes([0x02, 0x02])  # Scale Control report: Zero Scale
 TARE_TIMEOUT_MS = 2000
+
+# Scales whose firmware ignores Zero Scale and zeroes on Enforced Zero Return
+# (bit 0) instead, keyed by (vendor id, product id).
+TARE_REPORT_QUIRKS = {
+    (0x1446, 0x6A73): bytes([0x02, 0x01]),  # Stamps.com Model 510
+}
 
 # Status byte values (HID Point of Sale Usage Tables 1.02).
 FAULT = 1
@@ -44,6 +50,10 @@ def unit_label(unit_code):
     if 0 <= unit_code < len(UNIT_LABELS):
         return UNIT_LABELS[unit_code]
     return UNIT_LABELS[0]
+
+
+def tare_report(vid, pid):
+    return TARE_REPORT_QUIRKS.get((vid, pid), TARE_REPORT)
 
 
 def parse_report(data):

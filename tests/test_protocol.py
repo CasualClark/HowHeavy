@@ -83,3 +83,9 @@ def test_encode_report_round_trips():
 def test_tare_report_matches_usbscale():
     assert protocol.TARE_REPORT == b"\x02\x02"
     assert protocol.TARE_ENDPOINT == 0x02
+    assert protocol.tare_report(0x0922, 0x8003) == protocol.TARE_REPORT
+
+
+def test_stamps_510_tares_with_enforced_zero_return():
+    # The 510 ignores Zero Scale (bit 1) and zeroes on Enforced Zero Return (bit 0).
+    assert protocol.tare_report(0x1446, 0x6A73) == b"\x02\x01"

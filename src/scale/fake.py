@@ -11,8 +11,8 @@ from typing import Callable, Iterator
 
 from .backend import ScaleGoneError, ScaleInfo, ScalePermissionError
 from .protocol import (
-    CALIBRATE, FAULT, MOTION, OVER_WEIGHT, REZERO, STABLE, TARE_REPORT, UNDER_ZERO, ZERO,
-    encode_report,
+    CALIBRATE, FAULT, MOTION, OVER_WEIGHT, REZERO, STABLE, UNDER_ZERO, ZERO,
+    encode_report, tare_report,
 )
 
 STAMPS_510 = "Stamps.com Model 510 5LB Scale"
@@ -64,7 +64,7 @@ class FakeHandle:
     def write_control(self, data):
         self._check_present()
         self.writes.append(bytes(data))
-        if bytes(data) == TARE_REPORT:
+        if bytes(data) == tare_report(self._device.info.vid, self._device.info.pid):
             self._offset = self._current_raw
 
     def close(self):

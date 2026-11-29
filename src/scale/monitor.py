@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from gi.repository import Gio, GLib, GObject
 
 from .backend import ScaleError, ScaleGoneError, ScaleIOError, ScalePermissionError
-from .protocol import TARE_REPORT, parse_report
+from .protocol import parse_report, tare_report
 
 SEARCHING = "searching"
 NO_PERMISSION = "no-permission"
@@ -198,7 +198,7 @@ class ScaleMonitor(GObject.Object):
                 while not tare.empty():
                     tare.get()
                     try:
-                        handle.write_control(TARE_REPORT)
+                        handle.write_control(tare_report(info.vid, info.pid))
                         ok = True
                     except ScaleGoneError:
                         self._post(generation, self.emit, "tare-result", False)

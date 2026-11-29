@@ -8,7 +8,7 @@ import pytest
 
 from how_heavy.scale.backend import ScaleGoneError, ScaleInfo, ScalePermissionError
 from how_heavy.scale.fake import SCENARIOS, FakeBackend, FakeDevice, scenario
-from how_heavy.scale.protocol import STABLE, TARE_REPORT, UNDER_ZERO, ZERO, parse_report
+from how_heavy.scale.protocol import STABLE, TARE_REPORT, UNDER_ZERO, ZERO, parse_report, tare_report
 
 INFO = ScaleInfo(0x1446, 0x6A73, 1, 1, "Scale")
 
@@ -29,11 +29,19 @@ def test_tare_subtracts_the_current_load():
     backend = FakeBackend([FakeDevice(INFO, script)], frame_seconds=0)
     handle = backend.open(INFO)
     handle.read(50)
-    handle.write_control(TARE_REPORT)
-    assert handle.writes == [TARE_REPORT]
+    handle.write_control(tare_report(INFO.vid, INFO.pid))
     assert parse_report(handle.read(50)).status == ZERO
     assert parse_report(handle.read(50)).value == Decimal("2.2")
     assert parse_report(handle.read(50)).status == UNDER_ZERO
+
+
+def test_tare_ignores_a_report_the_scale_does_not_use():
+    backend = FakeBackend([FakeDevice(INFO, frames((STABLE, 98), (STABLE, 98)))], frame_seconds=0)
+    handle = backend.open(INFO)
+    handle.read(50)
+    handle.write_control(TARE_REPORT)
+    assert handle.writes == [TARE_REPORT]
+    assert parse_report(handle.read(50)).value == Decimal("9.8")
 
 
 def test_unplugged_device_raises_gone():
