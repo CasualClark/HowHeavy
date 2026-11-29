@@ -116,6 +116,7 @@
                         ".git",
                         ".flatpak-builder",
                         "build-dir",
+                        "dist",
                         "build-spike",
                         "repo",
                         "_build",

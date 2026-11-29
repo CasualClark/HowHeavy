@@ -6,6 +6,7 @@ __pycache__/
 /repo/
 /_build/
 /spike/
+/dist/
 
 # Local tool state
 .claude/settings.local.json

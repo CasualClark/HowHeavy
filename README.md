@@ -17,8 +17,8 @@ To add a scale, send its USB IDs upstream to usbscale.
 
 ## Setting up your scale (once)
 
-Linux only lets apps use a USB scale if a udev rule allows it. A Flatpak app
-can't install that rule, so How Heavy shows a **Copy Setup Command** button
+Linux only lets apps use a USB scale if a udev rule allows it. Neither the
+Flatpak nor the AppImage can install that rule, so How Heavy shows a **Copy Setup Command** button
 when it finds a scale it can't open. Paste the command into a terminal. For a
 Stamps.com Model 510, it looks like this:
 
@@ -37,6 +37,7 @@ systemd's `73-seat-late.rules`.
 How Heavy asks only for display access and USB access. It requests no network,
 file, or host access. CSV export goes through the system's save dialog.
 USB access uses `--device=usb` limited to the supported scales' IDs.
+The AppImage isn't sandboxed.
 
 ## Building
 
@@ -55,6 +56,19 @@ flatpak run --env=HOW_HEAVY_FAKE_SCALE=packages io.github.CasualClark.HowHeavy
 
 Fake runs keep their history in `history-fake.json`, separate from real
 weighings.
+
+### AppImage
+
+```bash
+build-aux/appimage/build.sh
+```
+
+This builds in pkgforge's Arch container with podman and writes the AppImage to
+`dist/`. It bundles GTK, libadwaita, Python and glibc with
+[quick-sharun](https://github.com/pkgforge-dev/Anylinux-AppImages), so it runs
+on distros whose libadwaita is older than the 1.8 How Heavy needs. Pushing a
+`v*` tag builds x86_64 and aarch64 AppImages in GitHub Actions and attaches
+them to that release.
 
 ## Development
 
