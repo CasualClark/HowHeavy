@@ -63,6 +63,11 @@
   </branding>
 
   <releases>
+    <release version="0.1.2" date="2026-11-29">
+      <description>
+        <p>The AppImage now includes the licenses of the software it bundles.</p>
+      </description>
+    </release>
     <release version="0.1.1" date="2026-11-29">
       <description>
         <p>Tare now zeroes the Stamps.com Model 510, including with heavy items on it and when it reads under zero.</p>
